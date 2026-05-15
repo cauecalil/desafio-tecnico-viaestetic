@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parseEnv } from '@/shared/config/env';
 
 describe('parseEnv', () => {
-    it('uses defaults when environment variables are missing', () => {
+    it('should use defaults when environment variables are missing', () => {
         expect(parseEnv({})).toEqual({
             NODE_ENV: 'development',
             PORT: 3000,
@@ -10,7 +10,7 @@ describe('parseEnv', () => {
         });
     });
 
-    it('coerces valid environment variables', () => {
+    it('should coerce valid environment variables', () => {
         expect(
             parseEnv({
                 NODE_ENV: 'production',
@@ -24,7 +24,7 @@ describe('parseEnv', () => {
         });
     });
 
-    it('throws a clear error when environment variables are invalid', () => {
+    it('should not accept invalid environment variables', () => {
         expect(() => parseEnv({ PORT: '70000' })).toThrow('Invalid environment variables');
     });
 });
