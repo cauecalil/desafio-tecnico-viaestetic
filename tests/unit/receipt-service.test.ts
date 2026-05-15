@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ReceiptService } from '@/modules/inventory/application/receipt-service';
-import { InMemoryReceiptRepository } from '@/modules/inventory/infrastructure/in-memory-receipt-repository';
+import { TestReceiptRepository } from '../helpers/test-receipt-repository';
 
 describe('ReceiptService', () => {
     beforeEach(() => {
@@ -13,7 +13,7 @@ describe('ReceiptService', () => {
     });
 
     it('should register a receipt with a future expiration date', async () => {
-        const repository = new InMemoryReceiptRepository();
+        const repository = new TestReceiptRepository();
         const service = new ReceiptService(repository);
 
         const receipt = await service.register({
@@ -35,7 +35,7 @@ describe('ReceiptService', () => {
     });
 
     it('should not register a receipt with a non-future expiration date', async () => {
-        const service = new ReceiptService(new InMemoryReceiptRepository());
+        const service = new ReceiptService(new TestReceiptRepository());
 
         await expect(
             service.register({

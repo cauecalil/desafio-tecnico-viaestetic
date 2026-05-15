@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { StockService } from '@/modules/inventory/application/stock-service';
-import { InMemoryReceiptRepository } from '@/modules/inventory/infrastructure/in-memory-receipt-repository';
+import { TestReceiptRepository } from '../helpers/test-receipt-repository';
 
 describe('StockService', () => {
     beforeEach(() => {
@@ -13,7 +13,7 @@ describe('StockService', () => {
     });
 
     it('should group receipts by product and calculate batch status', async () => {
-        const repository = new InMemoryReceiptRepository();
+        const repository = new TestReceiptRepository();
         await repository.save({
             id: 'receipt-1',
             product: 'Ácido Hialurônico 100ml',
