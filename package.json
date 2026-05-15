@@ -13,6 +13,8 @@
     "build": "tsc -p tsconfig.json && tsc-alias -p tsconfig.json",
     "start": "node dist/server.js",
     "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:e2e": "vitest run tests/e2e",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit"
   },
   "dependencies": {
@@ -22,9 +24,10 @@
   },
   "devDependencies": {
     "@types/node": "25.8.0",
-    "tsc-alias": "^1.8.17",
+    "tsc-alias": "1.8.17",
     "tsx": "4.22.0",
     "typescript": "6.0.3",
+    "vite": "7.3.3",
     "vitest": "4.1.6"
   }
 }
