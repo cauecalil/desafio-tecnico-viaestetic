@@ -70,6 +70,54 @@ describe('inventory routes', () => {
         });
     });
 
+    it('should return bad request for malformed JSON', async () => {
+        const response = await app.inject({
+            method: 'POST',
+            url: '/recebimentos',
+            headers: {
+                'content-type': 'application/json'
+            },
+            payload: '{"produto":'
+        });
+
+        expect(response.statusCode).toBe(400);
+        expect(JSON.parse(response.body) as unknown).toEqual({
+            message: 'Body is not valid JSON but content-type is set to \'application/json\''
+        });
+    });
+
+    it('should find stock for a registered product', async () => {
+        await app.inject({
+            method: 'POST',
+            url: '/recebimentos',
+            payload: {
+                produto: 'Toxina Botulínica 50U',
+                quantidade: 5,
+                lote: 'L2026-0099',
+                validade: '2026-06-10'
+            }
+        });
+
+        const response = await app.inject({
+            method: 'GET',
+            url: `/estoque/${encodeURIComponent('Toxina Botulínica 50U')}`
+        });
+
+        expect(response.statusCode).toBe(200);
+        expect(JSON.parse(response.body) as unknown).toEqual({
+            produto: 'Toxina Botulínica 50U',
+            quantidadeTotal: 5,
+            lotes: [
+                {
+                    lote: 'L2026-0099',
+                    quantidade: 5,
+                    validade: '2026-06-10',
+                    status: 'VALIDO'
+                }
+            ]
+        });
+    });
+
     it('should not find a product that does not exist', async () => {
         const response = await app.inject({
             method: 'GET',
